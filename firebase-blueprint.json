@@ -1,0 +1,91 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User specific data and travel statistics",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "stats": {
+          "type": "object",
+          "properties": {
+            "countriesVisited": { "type": "integer" },
+            "citiesExplored": { "type": "integer" },
+            "totalDistance": { "type": "number" },
+            "memoriesCount": { "type": "integer" }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Memory": {
+      "title": "Travel Memory",
+      "description": "A geographically pinned memory capsule",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" },
+            "name": { "type": "string" },
+            "country": { "type": "string" }
+          }
+        },
+        "category": { "enum": ["Food", "Adventure", "Temple", "Historical", "Nature", "Photography", "Other"] },
+        "media": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "date": { "type": "string", "format": "date-time" },
+        "weather": { "type": "string" },
+        "mood": { "type": "string" }
+      },
+      "required": ["userId", "title", "location"]
+    },
+    "Path": {
+      "title": "Travel Path",
+      "description": "A historical journey path between locations",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "points": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "lat": { "type": "number" },
+              "lng": { "type": "number" },
+              "timestamp": { "type": "string", "format": "date-time" }
+            }
+          }
+        }
+      },
+      "required": ["userId", "points"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Store user profiles and stats"
+    },
+    "/memories/{memoryId}": {
+      "schema": "Memory",
+      "description": "Store geographical memories"
+    },
+    "/paths/{pathId}": {
+      "schema": "Path",
+      "description": "Store recorded travel paths"
+    }
+  }
+}

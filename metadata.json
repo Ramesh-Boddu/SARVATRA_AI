@@ -1,0 +1,12 @@
+{
+  "name": "SARVATRA: Beyond Boundaries",
+  "description": "A futuristic globe-trotter exploration platform for visualizing journeys, saving memories, and AI-powered travel intelligence.",
+  "requestFramePermissions": [
+    "geolocation",
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
